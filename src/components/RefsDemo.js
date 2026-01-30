@@ -1,0 +1,34 @@
+import React, { Component } from 'react'
+
+class RefsDemo extends Component {
+  constructor(props) {
+    super(props)
+    this.inputRef = React.createRef()
+    this.cbRef = null // callback ref
+    this.setCbRef = element => {   //element is the actual input in DOM, we are saving it manually
+      this.cbRef = element
+    }
+  }
+  componentDidMount(){
+    // this.inputRef.current.focus()
+    // console.log(this.inputRef.current.value)
+    if (this.cbRef){
+      this.cbRef.focus()
+    }
+  }
+  clickHandler = () =>{
+    alert(this.inputRef.current.value)
+  }
+  
+  render() {
+    return (
+      <div>
+        <input type ="text" ref = {this.inputRef}/>
+        <input type ="text" ref = {this.setCbRef}/>
+        <button onClick={this.clickHandler}>Click</button>
+      </div>
+    )
+  }
+}
+
+export default RefsDemo

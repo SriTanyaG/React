@@ -1,6 +1,7 @@
 import React, { Component , PureComponent} from 'react'
 import RegComp from './RegComp'
 import PureComp from './PureComp'
+import MemoComp from './MemoComp'
 
 class ParentComp extends PureComponent {
     constructor(props) {
@@ -12,8 +13,8 @@ class ParentComp extends PureComponent {
     }
     componentDidMount(){
         setInterval(()=>{
-            this.setState({
-                name :'123'
+            this.setState({     //calls set state every 2secs resulting in rendering of the component
+                name :'Tanya'
             })
         },2000)
 
@@ -24,8 +25,10 @@ class ParentComp extends PureComponent {
     return (
       <div>
         Parent Component
-        <RegComp name = {this.state.name}></RegComp>
-        <PureComp name = {this.state.name}></PureComp>
+        <MemoComp name = {this.state.name}/>
+        {/* <RegComp name = {this.state.name}></RegComp>
+        <PureComp name = {this.state.name}></PureComp> */}
+
       </div>
     )
   }
